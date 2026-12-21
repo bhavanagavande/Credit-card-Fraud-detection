@@ -6,7 +6,15 @@ import seaborn as sns
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import classification_report, confusion_matrix, accuracy_score
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import (
+    classification_report,
+    confusion_matrix,
+    accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
+)
 
 import joblib
 
@@ -40,35 +48,43 @@ scaler = StandardScaler()
 X_train = X_train.copy()
 X_test = X_test.copy()
 
-X_train[["Time", "Amount"]] = scaler.fit_transform(
-    X_train[["Time", "Amount"]]
-)
+X_train[["Time", "Amount"]] = scaler.fit_transform(X_train[["Time", "Amount"]])
+X_test[["Time", "Amount"]] = scaler.transform(X_test[["Time", "Amount"]])
 
-X_test[["Time", "Amount"]] = scaler.transform(
-    X_test[["Time", "Amount"]]
-)
+# Step 7: Train and Evaluate Models
+models = {
+    "Logistic Regression": LogisticRegression(max_iter=1000, class_weight="balanced"),
+    "Random Forest": RandomForestClassifier(
+        n_estimators=100, class_weight="balanced", n_jobs=-1, random_state=42
+    ),
+}
 
-# Step 7: Train Machine Learning Model
-model = LogisticRegression(max_iter=1000, class_weight="balanced")
+results = {}
 
-model.fit(X_train, y_train)
+for name, clf in models.items():
+    print(f"\n===== {name} =====")
+    clf.fit(X_train, y_train)
+    y_pred = clf.predict(X_test)
 
-print("\nModel Training Completed!")
+    print("Accuracy:", accuracy_score(y_test, y_pred))
+    print("\nClassification Report:")
+    print(classification_report(y_test, y_pred))
+    print("Confusion Matrix:")
+    print(confusion_matrix(y_test, y_pred))
 
-# Step 8: Make Predictions
-y_pred = model.predict(X_test)
+    results[name] = {
+        "Precision": precision_score(y_test, y_pred),
+        "Recall": recall_score(y_test, y_pred),
+        "F1": f1_score(y_test, y_pred),
+    }
 
-# Step 9: Evaluate Model
-print("\nAccuracy:", accuracy_score(y_test, y_pred))
+    joblib.dump(clf, f"models/{name.replace(' ', '_').lower()}.pkl")
 
-print("\nClassification Report:")
-print(classification_report(y_test, y_pred))
+# Step 8: Compare Models
+print("\n===== Comparison =====")
+print(pd.DataFrame(results).T.round(2))
 
-print("\nConfusion Matrix:")
-print(confusion_matrix(y_test, y_pred))
-
-# Step 10: Save Model
-joblib.dump(model, "models/fraud_detection_model.pkl")
+# Step 9: Save Scaler
 joblib.dump(scaler, "models/scaler.pkl")
 
-print("\nModel Saved Successfully!")
+print("\nModels Saved Successfully!")
