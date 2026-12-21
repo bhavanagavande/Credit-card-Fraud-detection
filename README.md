@@ -41,3 +41,7 @@ How to Run
 Project Status
 
 Machine Learning Model Training Completed.
+
+Dataset
+
+Kaggle varun "Credit Card Fraud Detection" (ULB) dataset download kara ani dataset/ folder madhe creditcard.csv mhanun thev.
