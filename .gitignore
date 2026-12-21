@@ -4,3 +4,5 @@ __pycache__/
 venv/
 .env
 dataset/*.csv
+dataset/creditcard.csv
+models/*.pkl
