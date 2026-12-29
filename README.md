@@ -39,12 +39,15 @@ An intelligent Credit Card Fraud Detection system using Python and Machine Learn
    pip install -r requirements.txt
    ```
 
-3. Download the dataset (see Dataset section) and place it in the dataset folder.
+3. Download the dataset (see Dataset section) and create a dataset folder and place it there.
 4. Run:
 
    ```
    python fraud_detection.py
+   python app.py
    ```
+
+5. Open http://127.0.0.1:5000 and upload a CSV with the same columns as the dataset.
 
 ## Dataset
 

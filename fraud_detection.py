@@ -1,5 +1,6 @@
+import os
+
 import pandas as pd
-import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 
@@ -60,6 +61,8 @@ models = {
 }
 
 results = {}
+os.makedirs("models", exist_ok=True)
+os.makedirs("images", exist_ok=True)
 
 for name, clf in models.items():
     print(f"\n===== {name} =====")
@@ -71,6 +74,14 @@ for name, clf in models.items():
     print(classification_report(y_test, y_pred))
     print("Confusion Matrix:")
     print(confusion_matrix(y_test, y_pred))
+
+    plt.figure()
+    sns.heatmap(confusion_matrix(y_test, y_pred), annot=True, fmt="d")
+    plt.title(name)
+    plt.xlabel("Predicted")
+    plt.ylabel("Actual")
+    plt.savefig(f"images/{name.replace(' ', '_').lower()}.png")
+    plt.close()
 
     results[name] = {
         "Precision": precision_score(y_test, y_pred),
