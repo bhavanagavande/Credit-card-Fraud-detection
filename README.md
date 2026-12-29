@@ -1,85 +1,100 @@
-# Credit Card Fraud Detection
+# FraudShield AI – Intelligent Fraud Detection Platform
 
-## Project Overview
+An educational full-stack credit-card fraud analytics project. It combines a React dashboard, Flask REST API, SQLite persistence, JWT authentication and a reproducible scikit-learn training pipeline.
 
-An intelligent Credit Card Fraud Detection system using Python and Machine Learning to identify suspicious transactions and detect fraudulent activities.
+> **Important:** This is a diploma-project prototype, not a production payment-security service. The quick-check UI currently fills anonymized PCA features with zeroes; meaningful predictions require feature values generated with the same schema and preprocessing assumptions as the training dataset. Never enter real card numbers, CVV, PINs or passwords into transaction fields.
 
-## Technologies Used
+## Architecture
 
-- Python
-- Machine Learning
-- Pandas
-- NumPy
-- Scikit-learn
-- Matplotlib
-- Seaborn
+- `frontend/`: React + Vite dashboard, Recharts visualizations and API client.
+- `backend/`: Flask API, JWT authentication, SQLAlchemy models and transaction endpoints.
+- `machine-learning/`: dataset location, training script, saved model output and evaluation metrics.
+- `legacy_backup/`: notes preserving the fact that the uploaded starter had a vanilla HTML/JS UI and earlier Flask/ML scripts.
 
-## Project Structure
+## Requirements
 
-- dataset/ – Dataset files
-- models/ – Trained ML models
-- fraud_detection.py – Model training and prediction
-- requirements.txt – Required Python libraries
+- Python 3.10+
+- Node.js 18+
+- npm
+- An anonymized ULB/Kaggle `creditcard.csv` dataset for training
 
-## Features
+## Setup
 
-- Fraud transaction detection
-- Machine Learning model training
-- Model evaluation
-- Confusion Matrix
-- Fraud prediction
-- Comparison of Logistic Regression and Random Forest
+### 1. Backend
 
-## How to Run
+Windows PowerShell:
 
-1. Install Python.
-2. Install required libraries:
+```powershell
+cd backend
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+Copy-Item .env.example .env
+python app.py
+```
 
-   ```
-   pip install -r requirements.txt
-   ```
+If PowerShell blocks activation, use `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` and `.\.venv\Scripts\python.exe app.py` instead. Do not commit `.env`.
 
-3. Download the dataset (see Dataset section) and create a dataset folder and place it there.
-4. Run:
+### 2. Train the ML model
 
-   ```
-   python fraud_detection.py
-   python app.py
-   ```
+Download the anonymized ULB credit-card fraud dataset from its legitimate Kaggle source. Put `creditcard.csv` in `machine-learning/dataset/`.
 
-5. Open http://127.0.0.1:5000 and upload a CSV with the same columns as the dataset.
+From repository root:
 
-## Dataset
+```powershell
+cd backend
+.\.venv\Scripts\Activate.ps1
+cd ..
+python machine-learning/training/train.py
+```
 
-Download the "Credit Card Fraud Detection" dataset (ULB) from Kaggle and place creditcard.csv in the dataset/ folder.
+The training script creates `machine-learning/saved_models/fraud_pipeline.joblib` and `machine-learning/evaluation/model_metrics.json`. It uses a stratified holdout split, fits preprocessing only on training data, and compares models using average precision because fraud classes are highly imbalanced.
 
-## Results
+### 3. Frontend
 
-Test set: 56,962 transactions
+In a second terminal:
 
-### Logistic Regression: Confusion Matrix
+```powershell
+cd frontend
+npm install
+npm run dev
+```
 
-| | Predicted Normal | Predicted Fraud |
-|---|---|---|
-| Actual Normal | 55478 | 1386 |
-| Actual Fraud | 8 | 90 |
+Open the Vite URL, normally `http://localhost:5173`. The Flask API runs at `http://127.0.0.1:5000`.
 
-- Fraud Recall: ~92% (90 of 98 frauds detected)
-- Fraud Precision: ~6% (many false alarms)
-- Note: Dataset is highly imbalanced (0.17% fraud), so accuracy alone is misleading.
+## Current functionality
 
-## Model Comparison
+- User registration and login with password hashing and JWT access tokens.
+- Protected prediction endpoint and per-user transaction history.
+- Dashboard summary calculated from saved predictions.
+- CSV/model training pipeline with metrics output.
+- Responsive dark security dashboard and interactive demo trend chart.
+- Clear API response when the trained model has not yet been generated.
 
-| Model | Precision | Recall | F1 |
-|---|---|---|---|
-| Logistic Regression | 0.06 | 0.92 | 0.11 |
-| Random Forest | 0.91 | 0.79 | 0.84 |
+## Important model input note
 
-Random Forest gives far fewer false alarms (precision 0.91 vs 0.06) while still catching most frauds (recall 0.79), so it has the best overall F1 score (0.84).
+The reference ULB dataset has `Time`, `Amount`, and anonymized `V1`–`V28` features. It does not contain merchant category, cardholder location, or transaction type. The current manual UI is therefore a **quick-check demonstration**, not a realistic complete transaction feature form. For reliable evaluation, extend the interface to accept an anonymized dataset row or build a documented synthetic feature generator. Do not claim a meaningful prediction from zero-filled PCA features.
 
-## Project Status
+## API endpoints
 
-Machine Learning Model Training Completed.
+- `GET /api/health`
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET /api/auth/me` (JWT)
+- `GET /api/model/status`
+- `POST /api/predict` (JWT)
+- `GET /api/transactions` (JWT)
+- `GET /api/admin/summary` (JWT)
 
-## Screenshot
-<img width="1920" height="978" alt="Screenshot 2026-12-29 213827" src="https://github.com/user-attachments/assets/1842e6e4-cc1c-40b1-a1af-eba27e352a08" />
+## Security and limitations
+
+- Use environment secrets outside source control.
+- Use HTTPS and a production WSGI server before any deployment.
+- Add rate limiting, CSRF strategy for cookie auth, audit logging, password reset delivery and admin authorization before production.
+- Current JWTs are stored in browser localStorage for the student prototype; this is not the preferred storage design for a high-security production banking application.
+- No real payment credentials should ever be collected or stored.
+
+## GitHub
+
+Commit source files, but do not commit datasets, model binaries, `.env`, database files, virtual environments or `node_modules`.
