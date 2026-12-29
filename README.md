@@ -80,3 +80,6 @@ Random Forest gives far fewer false alarms (precision 0.91 vs 0.06) while still 
 ## Project Status
 
 Machine Learning Model Training Completed.
+
+## Screenshot
+<img width="1920" height="978" alt="Screenshot 2026-12-29 213827" src="https://github.com/user-attachments/assets/1842e6e4-cc1c-40b1-a1af-eba27e352a08" />
