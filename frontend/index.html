@@ -1,1 +1,54 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#0B1120"/><title>FraudShield AI</title></head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FraudShield | Credit Card Fraud Detection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="theme" type="button">Dark mode</button>
+  <h1>FraudShield</h1>
+  <p>Credit card fraud detection using machine learning</p>
+</header>
+<main>
+  <section id="drop">
+    <h2>Drop your CSV here</h2>
+    <input id="file" type="file" accept=".csv" aria-label="Transactions CSV">
+    <button id="demo" type="button">Try demo data</button>
+    <p id="status" role="status"></p>
+  </section>
+  <div class="cards">
+    <div class="c1">Total<b id="total">0</b></div>
+    <div class="c2">Genuine<b id="safe">0</b></div>
+    <div class="c3">Fraud<b id="count">0</b></div>
+    <div class="c4">Fraud amount (€)<b id="amount">0</b></div>
+  </div>
+  <div class="two">
+    <section><h2>Fraud share</h2><div id="donut"><span id="percent">0%</span></div></section>
+    <section><h2>Top fraud amounts</h2><div id="bars">No data yet</div></section>
+  </div>
+  <section>
+    <h2>Suspicious transactions</h2>
+    <div class="tools">
+      <input id="search" type="search" placeholder="Search row or amount" aria-label="Search">
+      <select id="risk" aria-label="Risk level"><option value="all">All risks</option><option value="High">High</option><option value="Medium">Medium</option></select>
+      <select id="sort" aria-label="Sort"><option value="row">Sort by row</option><option value="chance">Highest risk</option><option value="amount">Highest amount</option></select>
+      <button id="save" type="button" disabled>Report</button>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>Row</th><th>Amount (€)</th><th>Probability</th><th>Risk</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+  <section>
+    <h2>About the model</h2>
+    <details open><summary>Which model is used?</summary>Random Forest (test F1 score 0.84, recall 0.79). It was compared with Logistic Regression (F1 score 0.11).</details>
+    <details><summary>What are V1 to V28?</summary>Features transformed with PCA to protect card holders’ privacy.</details>
+    <details><summary>Is every fraud caught?</summary>No. The model can miss some frauds and can flag genuine transactions.</details>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

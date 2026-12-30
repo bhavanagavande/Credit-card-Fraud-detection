@@ -2,8 +2,8 @@ import joblib
 import pandas as pd
 from flask import Flask, Response, jsonify, request
 
-app = Flask(__name__, static_folder="web", static_url_path="")
-model = joblib.load("models/fraud_detection_model.pkl")
+app = Flask(__name__, static_folder="frontend", static_url_path="")
+model = joblib.load("models/random_forest.pkl")
 scaler = joblib.load("models/scaler.pkl")
 
 
