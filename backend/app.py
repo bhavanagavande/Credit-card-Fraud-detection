@@ -25,7 +25,7 @@ def create_app():
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     db.init_app(app)
     JWTManager(app)
-    CORS(app, resources={r"/api/*": {"origins": os.getenv("CORS_ORIGIN", "http://localhost:5173")}})
+    CORS(app, resources={r"/api/*": {"origins": os.getenv("CORS_ORIGIN", "http://localhost:5173,http://127.0.0.1:5173").split(",")}})
 
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
     app.register_blueprint(predictions_bp, url_prefix="/api")

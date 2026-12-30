@@ -17,7 +17,7 @@ def get_model():
         return MODEL
     path = Path(os.getenv("MODEL_PATH", "../machine-learning/saved_models/fraud_pipeline.joblib"))
     if not path.is_absolute():
-        path = (Path(__file__).resolve().parent / path).resolve()
+        path = (Path(__file__).resolve().parents[1] / path).resolve()
     if not path.exists():
         raise FileNotFoundError(MODEL_ERROR)
     MODEL = joblib.load(path)
